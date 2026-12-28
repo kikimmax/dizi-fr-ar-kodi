@@ -18,6 +18,8 @@ YOUTUBE = "plugin://plugin.video.youtube"
 with open(os.path.join(ROOT,"resources","catalogue.json"), encoding="utf-8") as f:
     CATALOGUE = json.load(f)
 BY_ID = {s["id"]:s for s in CATALOGUE}
+with open(os.path.join(ROOT,"resources","arabic_sources.json"), encoding="utf-8") as f:
+    ARABIC = json.load(f)
 
 def url(**params):
     return BASE+"?"+urlencode(params)
@@ -59,13 +61,16 @@ def show_results(rows):
 def main():
     action=Q.get("action","home")
     if action=="home":
+        category("أفلام عربية • Films arabes complets",action="films")
+        category("قنوات السينما • Chaînes de cinéma et télévision",action="cinema")
+        category("Plateformes officielles • Applications externes",action="platforms")
         category("Français • Sous-titres confirmés",action="list",lang="fr")
         category("العربية • Sous-titres confirmés",action="list",lang="ar")
         category("Autres séries en VO • Sous-titres à vérifier",action="list",lang="unknown")
         category("Chaînes arabes officielles • Doublage et sous-titres",action="arabic")
         category("Par genre",action="genres")
         category("Par année",action="years")
-        category("Rechercher un titre ou un acteur",action="search")
+        category("Rechercher un film, une série ou un acteur",action="search")
         category("Aide • Activer les sous-titres",action="help")
     elif action=="list":
         lang=Q.get("lang","")
@@ -82,7 +87,11 @@ def main():
         query=xbmcgui.Dialog().input("Titre ou acteur",type=xbmcgui.INPUT_ALPHANUM)
         if query.strip():
             needle=normalize(query.strip())
-            show_results([s for s in CATALOGUE if needle in normalize(s["title"]+" "+" ".join(s["cast"]))])
+            series_matches=[s for s in CATALOGUE if needle in normalize(s["title"]+" "+" ".join(s["cast"]))]
+            film_matches=[f for f in ARABIC["films"] if needle in normalize(f["label"]+" "+f["cast"])]
+            for s in series_matches: series(s)
+            for f in film_matches: video(f["label"],f["video"],f["source"])
+            if not series_matches and not film_matches: show_results([])
     elif action=="series":
         s=BY_ID.get(Q.get("id",""))
         if s:
@@ -92,6 +101,22 @@ def main():
                 item("Voir la chaîne officielle • Épisodes et playlists",YOUTUBE+"/channel/"+s["channel"]+"/",True,s["notes"])
             if s["id"]=="arafta":
                 item("Saison 1 • Playlist des épisodes",YOUTUBE+"/playlist/PLV-aWKV2o11Vjr9JUIUScHj-qweNqrkP3/",True,s["notes"])
+    elif action=="films":
+        for f in ARABIC["films"]:
+            video(f["label"],f["video"],f["source"]+" — "+f["cast"])
+        item("العربية للسينما • Tous les films de la chaîne officielle",YOUTUBE+"/channel/UCKckQm50S8caMgcUTgtxjqQ/",True,"Chercher la rubrique الأفلام الكاملة. Certaines publications sont des extraits.")
+    elif action=="cinema":
+        for c in ARABIC["channels"]:
+            item(c["label"],YOUTUBE+"/channel/"+c["id"]+"/",True,c["detail"])
+    elif action=="platforms":
+        for i,p in enumerate(ARABIC["platforms"]):
+            item(p["label"],url(action="platform",index=i),True,p["detail"]+" — application ou navigateur officiel, pas de lecture intégrée.")
+    elif action=="platform":
+        try:
+            p=ARABIC["platforms"][int(Q.get("index","-1"))]
+            xbmcgui.Dialog().ok(p["label"],p["detail"]+"\n"+p["url"]+"\nOuvrez l’application officielle de la plateforme sur Android TV si disponible. Dizi FR & AR ne lit pas ce service directement.")
+        except (IndexError, ValueError):
+            xbmcgui.Dialog().notification("Dizi FR & AR","Plateforme inconnue.",xbmcgui.NOTIFICATION_INFO,4000)
     elif action=="arabic":
         item("atv عربي • Chaîne de télévision",YOUTUBE+"/channel/UCVsKm3cA7NUB7eNY4N0i2Bg/",True,"Séries doublées et sous-titrées ; vérifier la vidéo.")
         item("المؤسس عثمان • Chaîne ATV en arabe",YOUTUBE+"/channel/UCbBKamm-NPxA7p3XrYwr8aQ/",True,"Versions doublées et sous-titrées.")
