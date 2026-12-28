@@ -24,7 +24,7 @@ def run(q):
     runpy.run_path(str(p),run_name="__main__")
     assert ended and ended[-1].get("succeeded",True), (q,notices)
     return list(rows)
-assert len(run(""))==8
+assert len(run(""))==11
 assert len(run("?action=list&lang=fr"))==1
 assert len(run("?action=list&lang=ar"))==2
 assert len(run("?action=list&lang=unknown"))==4
@@ -38,5 +38,9 @@ assert any("/channel/UCMbIx110LxfFHQCJCbw02fw/" in u and f for _,u,f,_ in arafta
 osman=run("?action=series&id=osman")
 assert any("video_id=Fk6Ht0bxAMg" in u and not f for _,u,f,_ in osman)
 assert len(run("?action=arabic"))==2
+assert len(run("?action=films"))==3
+assert len(run("?action=cinema"))==6
+assert len(run("?action=platforms"))==4
+run("?action=platform&index=0")
 run("?action=help")
 print("Menus, recherche, filtrage, liens de lecture et structure : OK (simulation API Kodi).")
