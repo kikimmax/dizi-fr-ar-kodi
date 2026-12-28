@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.dizifrar" name="Dizi FR &amp; AR" version="1.0.1" provider-name="Dizi FR AR">
+<addon id="plugin.video.dizifrar" name="Dizi FR &amp; AR" version="1.0.2" provider-name="Dizi FR AR">
   <requires>
     <import addon="xbmc.python" version="3.0.0"/>
     <import addon="plugin.video.youtube" version="6.8.0"/>
