@@ -7,7 +7,7 @@ from xml.etree import ElementTree as ET
 import html
 EXT_ID="plugin.video.dizifrar"
 REPO_ID="repository.dizifrar"
-VERSION="1.0.0"
+VERSION="1.0.1"
 
 def build(base, output):
     base=base.rstrip("/")+"/"
