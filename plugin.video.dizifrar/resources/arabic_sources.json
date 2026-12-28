@@ -1,20 +1,76 @@
 {
-  "films":[
-    {"label":"الساحر — Mahmoud Abdel Aziz","video":"wWIx9sLp6SM","cast":"محمود عبد العزيز، منة شلبي | Mahmoud Abdel Aziz, Menna Shalaby","source":"Al Arabia Cinema — film complet publié par le distributeur"},
-    {"label":"البلياتشو — Haytham Ahmed Zaki","video":"JBkrQRCwpEI","cast":"هيثم أحمد زكي، هيدي كرم | Haytham Ahmed Zaki, Haidy Karam","source":"Al Arabia Cinema — film complet publié par le distributeur"}
+  "films": [
+    {
+      "label": "الساحر — Mahmoud Abdel Aziz",
+      "video": "wWIx9sLp6SM",
+      "cast": "محمود عبد العزيز، منة شلبي | Mahmoud Abdel Aziz, Menna Shalaby",
+      "source": "Al Arabia Cinema — film complet publié par le distributeur"
+    },
+    {
+      "label": "البلياتشو — Haytham Ahmed Zaki",
+      "video": "JBkrQRCwpEI",
+      "cast": "هيثم أحمد زكي، هيدي كرم | Haytham Ahmed Zaki, Haidy Karam",
+      "source": "Al Arabia Cinema — film complet publié par le distributeur"
+    }
   ],
-  "channels":[
-    {"label":"العربية للسينما — Al Arabia Cinema","id":"UCKckQm50S8caMgcUTgtxjqQ","detail":"Distributeur officiel : films complets, dont أمير الظلام، الساحر، السلم والثعبان، أوقات فراغ. Chaîne contenant aussi des extraits."},
-    {"label":"ماسبيرو زمان — Maspero Zaman","id":"UColf1L4k9OVGwzuwNkzEOLg","detail":"Télévision égyptienne : films, séries et patrimoine audiovisuel."},
-    {"label":"أفلام مصر العالمية — Misr International Films","id":"UCeObuRp8DAS-ubBtXQRt0zg","detail":"Producteur fondé par Youssef Chahine : cinéma, archives, extraits et contenus disponibles."},
-    {"label":"روتانا سينما — Rotana Cinema","id":"UC39t9YJ_RzgKmmAkq19lhYw","detail":"Chaîne officielle : extraits, bandes-annonces et contenus disponibles."},
-    {"label":"روتانا كلاسيك — Rotana Classic","id":"UCJY3eGNWSFRi5YnQiUyIgRA","detail":"Chaîne officielle de cinéma classique : principalement extraits et contenus disponibles."},
-    {"label":"التلفزيون الجزائري — Télévision algérienne","id":"UCoAqxtPwSGstLWHo4ANgujQ","detail":"Diffuseur public algérien : programmes et archives selon la disponibilité."}
+  "channels": [
+    {
+      "label": "العربية للسينما — Al Arabia Cinema",
+      "id": "UCKckQm50S8caMgcUTgtxjqQ",
+      "detail": "Distributeur officiel : films complets, dont أمير الظلام، الساحر، السلم والثعبان، أوقات فراغ. Chaîne contenant aussi des extraits."
+    },
+    {
+      "label": "ماسبيرو زمان — Maspero Zaman",
+      "id": "UColf1L4k9OVGwzuwNkzEOLg",
+      "detail": "Télévision égyptienne : films, séries et patrimoine audiovisuel."
+    },
+    {
+      "label": "أفلام مصر العالمية — Misr International Films",
+      "id": "UCeObuRp8DAS-ubBtXQRt0zg",
+      "detail": "Producteur fondé par Youssef Chahine : cinéma, archives, extraits et contenus disponibles."
+    },
+    {
+      "label": "روتانا سينما — Rotana Cinema",
+      "id": "UC39t9YJ_RzgKmmAkq19lhYw",
+      "detail": "Chaîne officielle : extraits, bandes-annonces et contenus disponibles."
+    },
+    {
+      "label": "روتانا كلاسيك — Rotana Classic",
+      "id": "UCJY3eGNWSFRi5YnQiUyIgRA",
+      "detail": "Chaîne officielle de cinéma classique : principalement extraits et contenus disponibles."
+    },
+    {
+      "label": "التلفزيون الجزائري — Télévision algérienne",
+      "id": "UCoAqxtPwSGstLWHo4ANgujQ",
+      "detail": "Diffuseur public algérien : programmes et archives selon la disponibilité."
+    }
   ],
-  "platforms":[
-    {"label":"Shahid — شاهد","url":"https://shahid.mbc.net/","detail":"Films et séries arabes, séries turques. Contenu gratuit et abonnements selon le pays."},
-    {"label":"WATCH IT — واتش إت","url":"https://www.watchit.com/","detail":"Cinéma et séries égyptiens. Abonnement selon l'offre."},
-    {"label":"tabii — تبي / TRT","url":"https://www.tabii.com/ar","detail":"Séries et films turcs, options de sous-titres/doublage en arabe selon le titre."},
-    {"label":"Rotana — روتانا","url":"https://www.rotana.net/en","detail":"Chaînes de cinéma et programmes officiels."}
+  "platforms": [
+    {
+      "label": "Shahid — شاهد",
+      "url": "https://shahid.mbc.net/",
+      "detail": "Films et séries arabes, séries turques. Contenu gratuit et abonnements selon le pays."
+    },
+    {
+      "label": "WATCH IT — واتش إت",
+      "url": "https://www.watchit.com/",
+      "detail": "Cinéma et séries égyptiens. Abonnement selon l'offre."
+    },
+    {
+      "label": "tabii — تبي / TRT",
+      "url": "https://www.tabii.com/ar",
+      "detail": "Séries et films turcs, options de sous-titres/doublage en arabe selon le titre."
+    },
+    {
+      "label": "Rotana — روتانا",
+      "url": "https://www.rotana.net/en",
+      "detail": "Chaînes de cinéma et programmes officiels."
+    },
+    {
+      "label": "Weyyak — وياك",
+      "url": "https://weyyak.com/",
+      "detail": "Séries arabes et turques doublées, programmes et télévision. Offre gratuite et Premium selon disponibilité. Application Android TV à installer séparément.",
+      "android_package": "com.tvappagency.z5.tv"
+    }
   ]
 }

@@ -64,6 +64,7 @@ def main():
         category("أفلام عربية • Films arabes complets",action="films")
         category("قنوات السينما • Chaînes de cinéma et télévision",action="cinema")
         category("Plateformes officielles • Applications externes",action="platforms")
+        category("Dailymotion • Extension Kodi officielle",action="dailymotion")
         category("Français • Sous-titres confirmés",action="list",lang="fr")
         category("العربية • Sous-titres confirmés",action="list",lang="ar")
         category("Autres séries en VO • Sous-titres à vérifier",action="list",lang="unknown")
@@ -111,15 +112,28 @@ def main():
     elif action=="platforms":
         for i,p in enumerate(ARABIC["platforms"]):
             item(p["label"],url(action="platform",index=i),True,p["detail"]+" — application ou navigateur officiel, pas de lecture intégrée.")
+    elif action=="dailymotion":
+        if xbmc.getCondVisibility("System.HasAddon(plugin.video.dailymotion_com)"):
+            item("Ouvrir Dailymotion • Contenus des ayants droit", "plugin://plugin.video.dailymotion_com/", True, "Naviguez vers les chaînes officielles et les publications autorisées.")
+        else:
+            xbmcgui.Dialog().ok("Dailymotion","Installez DailyMotion.com depuis Kodi : Extensions > Installer depuis un dépôt > Kodi Add-on Repository > Extensions vidéo. Revenez ensuite à ce menu.")
     elif action=="platform":
         try:
-            p=ARABIC["platforms"][int(Q.get("index","-1"))]
-            xbmcgui.Dialog().ok(p["label"],p["detail"]+"\n"+p["url"]+"\nOuvrez l’application officielle de la plateforme sur Android TV si disponible. Dizi FR & AR ne lit pas ce service directement.")
+            idx=int(Q.get("index","-1"))
+            if not 0 <= idx < len(ARABIC["platforms"]): raise IndexError("invalid index")
+            p=ARABIC["platforms"][idx]
+            message=p["detail"]+"\n"+p["url"]+"\nCe service utilise sa propre application ou son site. Pas de lecture intégrée dans Dizi FR & AR."
+            if p.get("android_package") == "com.tvappagency.z5.tv" and xbmc.getCondVisibility("System.Platform.Android"):
+                if xbmcgui.Dialog().yesno(p["label"],message+"\nOuvrir Weyyak si l’application est installée ?"):
+                    xbmc.executebuiltin("StartAndroidActivity(com.tvappagency.z5.tv)")
+            else:
+                xbmcgui.Dialog().ok(p["label"],message)
         except (IndexError, ValueError):
             xbmcgui.Dialog().notification("Dizi FR & AR","Plateforme inconnue.",xbmcgui.NOTIFICATION_INFO,4000)
     elif action=="arabic":
         item("atv عربي • Chaîne de télévision",YOUTUBE+"/channel/UCVsKm3cA7NUB7eNY4N0i2Bg/",True,"Séries doublées et sous-titrées ; vérifier la vidéo.")
         item("المؤسس عثمان • Chaîne ATV en arabe",YOUTUBE+"/channel/UCbBKamm-NPxA7p3XrYwr8aQ/",True,"Versions doublées et sous-titrées.")
+        item("وياك • Chaîne Weyyak officielle",YOUTUBE+"/channel/UCiUVsRQpKfulyQI3J815P_w/",True,"Séries et programmes publiés par Weyyak ; extraits et épisodes disponibles.")
     elif action=="help":
         xbmcgui.Dialog().ok("Dizi FR & AR","Pendant la lecture, ouvrez le menu Sous-titres du lecteur Kodi et choisissez Français ou Arabe si disponible. Activez les sous-titres dans les réglages de l’extension YouTube si nécessaire. Certains épisodes sont doublés, géobloqués ou nécessitent une connexion. Cette extension ne crée pas de sous-titres.")
     xbmcplugin.endOfDirectory(HANDLE,cacheToDisc=False)
