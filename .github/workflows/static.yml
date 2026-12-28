@@ -1,0 +1,53 @@
+name: Build and publish Dizi Kodi repository
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Build and verify extension
+        run: |
+          python3 - <<'PY'
+          import base64, pathlib, zipfile, xml.etree.ElementTree as ET
+          p=pathlib.Path("plugin.video.dizifrar")
+          (p/"icon.png").write_bytes(base64.b64decode((p/"icon.png.b64").read_text()))
+          version=ET.parse(p/"addon.xml").getroot().attrib["version"]
+          out=pathlib.Path(f"{p.name}-{version}.zip")
+          with zipfile.ZipFile(out,"w",zipfile.ZIP_DEFLATED) as z:
+              for f in p.rglob("*"):
+                  if f.is_file() and f.suffix not in (".b64", ".pyc") and "__pycache__" not in f.parts:
+                      z.write(f,f.as_posix())
+          assert zipfile.ZipFile(out).testzip() is None
+          PY
+          python3 verify.py
+          python3 build_repository.py https://kikimmax.github.io/dizi-fr-ar-kodi/ --out dist
+          python3 - <<'PY'
+          import pathlib,hashlib,zipfile,xml.etree.ElementTree as ET
+          p=pathlib.Path("dist")
+          assert hashlib.md5((p/"addons.xml").read_bytes()).hexdigest()==(p/"addons.xml.md5").read_text()
+          assert len(ET.parse(p/"addons.xml").getroot())==2
+          for f in p.rglob("*.zip"):
+              assert zipfile.ZipFile(f).testzip() is None
+          PY
+      - name: Upload repository
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
