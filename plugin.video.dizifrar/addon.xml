@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="plugin.video.dizifrar" name="Dizi FR &amp; AR" version="1.0.0" provider-name="Dizi FR AR">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0"/>
+    <import addon="plugin.video.youtube" version="6.8.0"/>
+  </requires>
+  <extension point="xbmc.python.pluginsource" library="main.py"><provides>video</provides></extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="fr_FR">Séries turques : français et arabe</summary>
+    <summary lang="en_GB">Turkish series: French and Arabic</summary>
+    <description lang="fr_FR">Catalogue de chaînes et épisodes YouTube officiels. Les pistes de sous-titres dépendent des vidéos. Aucun hébergement de séries.</description>
+    <description lang="en_GB">Official YouTube series directory. Subtitle availability depends on each video.</description>
+    <platform>all</platform>
+    <license>MIT</license>
+    <assets><icon>icon.png</icon></assets>
+  </extension>
+</addon>
